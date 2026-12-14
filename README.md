@@ -18,13 +18,23 @@
 
 ## Cách chơi
 
-<table>
-  <tr>
-    <td width="33%" valign="top"><img src="docs/images/step-mode.webp" alt="Chọn chế độ" /><h4>1. Chọn chế độ</h4>Đấu Bot với 3 mức độ khó, PvP xếp hạng qua matchmaking, hoặc tạo phòng riêng bằng mã để rủ bạn bè.</td>
-    <td width="33%" valign="top"><img src="docs/images/step-fleet.webp" alt="Bố trí hạm đội" /><h4>2. Bố trí hạm đội</h4>Hạm đội 15 ô gồm 2–4 tàu nhiều hình dạng. Kéo thả, xoay, tự động sắp xếp hoặc tự thiết kế ở Custom Shipyard.</td>
-    <td width="33%" valign="top"><img src="docs/images/step-battle.webp" alt="Khai hỏa" /><h4>3. Khai hỏa</h4>Bắn từng ô trên vùng biển địch, mỗi lượt 30 giây. Chat và gửi emote với đối thủ ngay trong trận.</td>
-  </tr>
-</table>
+### 1. Chọn chế độ
+
+Đấu Bot với 3 mức độ khó, PvP xếp hạng qua matchmaking, hoặc tạo phòng riêng bằng mã để rủ bạn bè.
+
+<img src="docs/images/step-mode.webp" alt="Chọn chế độ" width="100%" />
+
+### 2. Bố trí hạm đội
+
+Hạm đội 15 ô gồm 2–4 tàu nhiều hình dạng. Kéo thả, xoay, tự động sắp xếp hoặc tự thiết kế ở Custom Shipyard.
+
+<img src="docs/images/step-fleet.webp" alt="Bố trí hạm đội" width="100%" />
+
+### 3. Khai hỏa
+
+Bắn từng ô trên vùng biển địch, mỗi lượt 30 giây. Chat và gửi emote với đối thủ ngay trong trận.
+
+<img src="docs/images/step-battle.webp" alt="Khai hỏa" width="100%" />
 
 Giao diện song ngữ **EN / VI**, có light / dark theme và âm thanh chiến trường. Đăng nhập bằng email, Google hoặc Facebook qua Amazon Cognito.
 
