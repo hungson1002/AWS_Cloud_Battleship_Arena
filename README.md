@@ -1,128 +1,70 @@
 <div align="center">
 
-<img src="FrontEnd/public/logo.png" alt="Cloud Battleship Arena logo" width="96" />
+<img src="docs/images/banner.webp" alt="Cloud Battleship Arena" width="100%" />
 
-# Cloud Battleship Arena
+<br/>
 
-**Game bắn tàu real-time nhiều người chơi, chạy hoàn toàn trên AWS Serverless**
+**Game bắn tàu real-time nhiều người chơi, chạy hoàn toàn trên AWS Serverless.**
 
-![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![Phaser](https://img.shields.io/badge/Phaser-8B5CF6?style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js_24-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![AWS Lambda](https://img.shields.io/badge/AWS_Lambda-FF9900?style=flat-square&logo=awslambda&logoColor=white) ![DynamoDB](https://img.shields.io/badge/DynamoDB-4053D6?style=flat-square&logo=amazondynamodb&logoColor=white) ![API Gateway](https://img.shields.io/badge/API_Gateway-FF4F8B?style=flat-square&logo=amazonapigateway&logoColor=white) ![Cognito](https://img.shields.io/badge/Cognito-DD344C?style=flat-square&logo=amazoncognito&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![React 19](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white) ![Phaser](https://img.shields.io/badge/Phaser-8B5CF6?style=for-the-badge) ![Node.js 24](https://img.shields.io/badge/Node.js_24-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) ![AWS Lambda](https://img.shields.io/badge/AWS_Lambda-FF9900?style=for-the-badge) ![API Gateway](https://img.shields.io/badge/API_Gateway-FF4F8B?style=for-the-badge) ![DynamoDB](https://img.shields.io/badge/DynamoDB-4053D6?style=for-the-badge) ![Cognito](https://img.shields.io/badge/Cognito-DD344C?style=for-the-badge) ![CloudFront](https://img.shields.io/badge/CloudFront-8C4FFF?style=for-the-badge) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 
-<img src="docs/images/home.webp" alt="Trang chủ Cloud Battleship Arena" width="100%" />
+<a href="#cách-chơi">Cách chơi</a> · <a href="#hệ-thống-rank">Hệ thống rank</a> · <a href="#bên-dưới-là-aws">Kỹ thuật</a> · <a href="#chạy-thử">Chạy thử</a>
+
+<br/>
+
+<img src="docs/images/demo.webp" alt="Demo trận đấu" width="100%" />
 
 </div>
 
----
-
-## Mục lục
-
-- [Giới thiệu](#giới-thiệu)
-- [Ảnh chụp màn hình](#ảnh-chụp-màn-hình)
-- [Tính năng](#tính-năng)
-- [Kiến trúc hệ thống](#kiến-trúc-hệ-thống)
-- [Luồng một trận PvP](#luồng-một-trận-pvp)
-- [Dữ liệu & hệ thống Rank](#dữ-liệu--hệ-thống-rank)
-- [CI/CD & Giám sát](#cicd--giám-sát)
-- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
-- [Cài đặt & chạy](#cài-đặt--chạy)
-- [Thành viên](#thành-viên)
-
----
-
-## Giới thiệu
-
-**Cloud Battleship Arena** là phiên bản hiện đại của trò bắn tàu cổ điển. Người chơi tự bố trí hạm đội 15 ô gồm 2–4 con tàu nhiều hình dạng, rồi đấu với **bot AI** hoặc **người chơi khác theo thời gian thực** (xếp hạng hoặc phòng riêng).
-
-Toàn bộ backend là **Serverless trên AWS**: 19 hàm Lambda đứng sau API Gateway (HTTP + WebSocket), dữ liệu lưu ở DynamoDB, đăng nhập bằng Cognito. Frontend được host trên S3 + CloudFront và deploy tự động bằng GitHub Actions (đăng nhập AWS qua OIDC, không lưu access key).
-
-## Ảnh chụp màn hình
+## Cách chơi
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/game-modes.webp" alt="Các chế độ chơi" /><br/><sub><b>Chọn chế độ:</b> đấu Bot, PvP xếp hạng, phòng riêng</sub></td>
-    <td width="50%"><img src="docs/images/fleet-placement.webp" alt="Bố trí hạm đội" /><br/><sub><b>Bố trí hạm đội:</b> kéo thả, xoay tàu, tự động sắp xếp</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/images/battle.webp" alt="Màn hình chiến đấu" /><br/><sub><b>Chiến đấu:</b> hạm đội của mình, vùng biển địch và log trận đấu</sub></td>
-    <td width="50%"><img src="docs/images/rank-up.webp" alt="Hiệu ứng thăng hạng" /><br/><sub><b>Thăng hạng:</b> hiệu ứng khi lên rank Admiral</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/images/login.webp" alt="Đăng nhập" /><br/><sub><b>Đăng nhập:</b> Cognito (email, Google, Facebook)</sub></td>
-    <td width="50%" valign="middle" align="center">
-      <b>Giao diện song ngữ EN / VI</b><br/>
-      Light / Dark theme · Responsive<br/>
-      Âm thanh chiến trường (Howler.js)
-    </td>
+    <td width="33%" valign="top"><img src="docs/images/step-mode.webp" alt="Chọn chế độ" /><h4>1. Chọn chế độ</h4>Đấu Bot với 3 mức độ khó, PvP xếp hạng qua matchmaking, hoặc tạo phòng riêng bằng mã để rủ bạn bè.</td>
+    <td width="33%" valign="top"><img src="docs/images/step-fleet.webp" alt="Bố trí hạm đội" /><h4>2. Bố trí hạm đội</h4>Hạm đội 15 ô gồm 2–4 tàu nhiều hình dạng. Kéo thả, xoay, tự động sắp xếp hoặc tự thiết kế ở Custom Shipyard.</td>
+    <td width="33%" valign="top"><img src="docs/images/step-battle.webp" alt="Khai hỏa" /><h4>3. Khai hỏa</h4>Bắn từng ô trên vùng biển địch, mỗi lượt 30 giây. Chat và gửi emote với đối thủ ngay trong trận.</td>
   </tr>
 </table>
 
-## Tính năng
+Giao diện song ngữ **EN / VI**, có light / dark theme và âm thanh chiến trường. Đăng nhập bằng email, Google hoặc Facebook qua Amazon Cognito.
 
-| Nhóm | Tính năng |
-|---|---|
-| 🎮 **Chế độ chơi** | Đấu Bot (3 mức độ khó) · PvP xếp hạng qua matchmaking · Phòng riêng bằng mã phòng · Rematch |
-| ⚓ **Hạm đội** | Fleet 15 ô, 2–4 tàu nhiều hình dạng · Custom Shipyard · Kéo thả, xoay, auto-arrange |
-| ⚡ **Real-time** | WebSocket cho bắn, chat, emote, đồng bộ trạng thái · Server kiểm tra hạm đội, lượt đi và kết quả bắn (chống gian lận từ client) |
-| 🏆 **Xếp hạng** | 7 bậc rank từ Bronze đến Admiral · Rank Point tính theo độ chính xác, số lượt, kết quả và chênh lệch rank · Bảng xếp hạng Top Commanders |
-| 👤 **Hồ sơ** | Lịch sử đấu, tỉ lệ thắng · Đổi username · Upload avatar có crop (S3 pre-signed URL) |
-| 🔐 **Xác thực** | Amazon Cognito: email/mật khẩu, Google, Facebook, khôi phục mật khẩu |
+## Hệ thống rank
 
-## Kiến trúc hệ thống
+Mỗi trận PvP xếp hạng cộng hoặc trừ **Rank Point** dựa trên kết quả, độ chính xác, số lượt bắn và chênh lệch rank giữa hai người. Leo đủ điểm sẽ được thăng hạng.
 
-```mermaid
-flowchart LR
-    U([👤 Người chơi])
+<table>
+  <tr>
+    <td align="center"><img src="FrontEnd/src/assets/badge/bronze.webp" width="64" alt="Bronze" /><br/><b>Bronze</b><br/><sub>200 RP</sub></td>
+    <td align="center"><img src="FrontEnd/src/assets/badge/silver.webp" width="64" alt="Silver" /><br/><b>Silver</b><br/><sub>500 RP</sub></td>
+    <td align="center"><img src="FrontEnd/src/assets/badge/gold.webp" width="64" alt="Gold" /><br/><b>Gold</b><br/><sub>950 RP</sub></td>
+    <td align="center"><img src="FrontEnd/src/assets/badge/platinum.webp" width="64" alt="Platinum" /><br/><b>Platinum</b><br/><sub>1 500 RP</sub></td>
+    <td align="center"><img src="FrontEnd/src/assets/badge/diamond.webp" width="64" alt="Diamond" /><br/><b>Diamond</b><br/><sub>2 200 RP</sub></td>
+    <td align="center"><img src="FrontEnd/src/assets/badge/master.webp" width="64" alt="Master" /><br/><b>Master</b><br/><sub>3 100 RP</sub></td>
+    <td align="center"><img src="FrontEnd/src/assets/badge/admiral.webp" width="64" alt="Admiral" /><br/><b>Admiral</b><br/><sub>4 000 RP</sub></td>
+  </tr>
+</table>
 
-    subgraph Edge["🌐 Frontend hosting"]
-        CF[CloudFront CDN]
-        S3W[(S3<br/>static website)]
-    end
+<img src="docs/images/rank-up.webp" alt="Hiệu ứng thăng hạng" width="100%" />
 
-    subgraph Auth["🔐 Xác thực"]
-        COG[Amazon Cognito<br/>User Pool + OAuth]
-    end
+Bảng xếp hạng **Top Commanders** và trang hồ sơ (lịch sử đấu, tỉ lệ thắng, avatar) đọc thẳng từ DynamoDB.
 
-    subgraph API["🚪 Amazon API Gateway"]
-        HTTP[HTTP API<br/>REST + JWT]
-        WS[WebSocket API<br/>connect · default · disconnect]
-    end
+## Bên dưới là AWS
 
-    subgraph Compute["⚡ AWS Lambda · Node.js 24"]
-        RL[Room handlers<br/>create · join · matchmake<br/>ready · rematch · leave]
-        UL[User handlers<br/>profile · avatar · history<br/>leaderboard]
-        WL[WebSocket handlers<br/>connect · message · disconnect]
-        WU[Warm-up<br/>mỗi 5 phút]
-    end
+<img src="docs/images/architecture.webp" alt="Kiến trúc AWS" width="100%" />
 
-    subgraph Data["🗄️ Lưu trữ"]
-        DDB[(DynamoDB<br/>Rooms · Connections · ChatMessages<br/>User · EmailIndex · MatchHistory)]
-        S3A[(S3<br/>Avatar)]
-    end
+Những điểm kỹ thuật đáng chú ý:
 
-    subgraph Ops["📈 Vận hành"]
-        CW[CloudWatch<br/>Dashboard + Alarms]
-        SNS[SNS<br/>Email cảnh báo]
-    end
+1. **Server quyết định mọi thứ.** Lượt đi, trúng / trượt và tính hợp lệ của hạm đội đều do Lambda kiểm tra. Bảng của đối thủ được ẩn trước khi gửi về client nên không thể xem trộm.
+2. **WebSocket không cần server.** API Gateway giữ kết nối, mỗi `connectionId` được gắn với `roomCode` trong DynamoDB, Lambda đẩy sự kiện tới đối thủ bằng `postToConnection`.
+3. **Dữ liệu tự dọn.** Các bảng tạm (`Rooms`, `Connections`, `ChatMessages`) bật TTL nên DynamoDB tự xóa dữ liệu cũ, không cần job dọn dẹp.
+4. **Bảng xếp hạng không scan.** Leaderboard đọc từ GSI `(rank, rankPoints)`.
+5. **Infrastructure as Code.** Backend định nghĩa bằng AWS SAM (`BackEnd/template.yaml`), hosting và monitoring bằng CloudFormation (`Infra/`).
+6. **Deploy không lưu key.** GitHub Actions đăng nhập AWS qua OIDC, build rồi sync lên S3 và invalidate CloudFront.
+7. **Giám sát và giảm cold start.** CloudWatch alarm cho Lambda, DynamoDB, CloudFront gửi email qua SNS. Hàm warm-up chạy mỗi 5 phút.
 
-    U --> CF --> S3W
-    U -- đăng nhập --> COG
-    U -- REST + JWT --> HTTP
-    U <-- WebSocket --> WS
-    HTTP --> RL & UL
-    WS --> WL
-    RL & UL & WL --> DDB
-    UL -- pre-signed URL --> S3A
-    WL -- postToConnection --> WS
-    WU -.-> RL & WL
-    Compute -.-> CW --> SNS
-```
-
-- **Frontend** (React 19 + Vite, bàn cờ vẽ bằng Phaser) được build rồi đẩy lên S3, phân phối qua CloudFront.
-- **HTTP API** dùng cho các thao tác một lần: tạo/vào phòng, matchmaking, nộp hạm đội, hồ sơ, lịch sử đấu, bảng xếp hạng.
-- **WebSocket API** dùng trong trận. Mỗi kết nối được lưu `connectionId ↔ roomCode` trong bảng `Connections`, rồi Lambda đẩy sự kiện tới đối thủ bằng `postToConnection`.
-- **Infrastructure as Code:** backend định nghĩa bằng AWS SAM (`BackEnd/template.yaml`); hosting frontend và monitoring CloudFront bằng CloudFormation (`Infra/`).
-
-## Luồng một trận PvP
+<details>
+<summary><b>Luồng một trận PvP</b></summary>
+<br/>
 
 ```mermaid
 sequenceDiagram
@@ -156,7 +98,11 @@ sequenceDiagram
 
 > Server là nơi duy nhất quyết định trúng/trượt và lượt đi. Bảng của đối thủ được ẩn trước khi gửi về client, nên người chơi không thể xem trộm hay sửa kết quả từ trình duyệt.
 
-## Dữ liệu & hệ thống Rank
+</details>
+
+<details>
+<summary><b>Bảng DynamoDB</b></summary>
+<br/>
 
 ```mermaid
 erDiagram
@@ -207,27 +153,11 @@ erDiagram
 
 Các bảng tạm (`Rooms`, `Connections`, `ChatMessages`) bật **TTL** để DynamoDB tự xóa dữ liệu cũ, không cần job dọn dẹp. Bảng xếp hạng đọc từ GSI `(rank, rankPoints)` nên không phải scan cả bảng.
 
-**Các bậc rank** (theo Rank Point):
+</details>
 
-| Bậc | RP tối thiểu | | Bậc | RP tối thiểu |
-|---|---|---|---|---|
-| Unranked | 0 | | Diamond | 2 200 |
-| Bronze | 200 | | Master | 3 100 |
-| Silver | 500 | | **Admiral** | **4 000** |
-| Gold | 950 | | | |
-| Platinum | 1 500 | | | |
-
-<p>
-  <img src="FrontEnd/src/assets/badge/bronze.webp" width="56" alt="Bronze" />
-  <img src="FrontEnd/src/assets/badge/silver.webp" width="56" alt="Silver" />
-  <img src="FrontEnd/src/assets/badge/gold.webp" width="56" alt="Gold" />
-  <img src="FrontEnd/src/assets/badge/platinum.webp" width="56" alt="Platinum" />
-  <img src="FrontEnd/src/assets/badge/diamond.webp" width="56" alt="Diamond" />
-  <img src="FrontEnd/src/assets/badge/master.webp" width="56" alt="Master" />
-  <img src="FrontEnd/src/assets/badge/admiral.webp" width="56" alt="Admiral" />
-</p>
-
-## CI/CD & Giám sát
+<details>
+<summary><b>Pipeline CI/CD</b></summary>
+<br/>
 
 ```mermaid
 flowchart LR
@@ -236,14 +166,14 @@ flowchart LR
     GA --> B[npm ci + vite build]
     B --> S3[(S3 bucket)]
     S3 --> INV[CloudFront<br/>invalidation]
-    INV --> Live([🌐 Website])
+    INV --> Live([Website])
 ```
 
-- **Deploy frontend:** mỗi lần push thay đổi trong `FrontEnd/**`, workflow `deploy-frontend.yml` tự build, sync lên S3 rồi invalidate CloudFront. Workflow đăng nhập AWS bằng **OIDC** nên không cần lưu access key trong GitHub.
-- **Giám sát:** CloudWatch Dashboard cho Lambda, DynamoDB và CloudFront. Có alarm cho lỗi Lambda, throttle Lambda, throttle đọc/ghi DynamoDB và lỗi của CloudFront; cảnh báo được gửi qua email bằng SNS.
-- **Giảm cold start:** hàm `WarmUpController` được gọi theo lịch mỗi 5 phút để giữ các Lambda chính luôn sẵn sàng.
+</details>
 
-## Cấu trúc thư mục
+<details>
+<summary><b>Cấu trúc thư mục</b></summary>
+<br/>
 
 ```text
 AWS_Cloud_Battleship_Arena/
@@ -265,11 +195,23 @@ AWS_Cloud_Battleship_Arena/
 └── docs/images/             # Ảnh dùng trong README
 ```
 
-## Cài đặt & chạy
+</details>
+
+## Chạy thử
+
+Chế độ **đấu Bot** chạy hoàn toàn ở client, nên có thể chơi ngay mà không cần tài khoản AWS:
+
+```bash
+cd FrontEnd
+npm install
+npm run dev   # http://localhost:5173
+```
+
+<details>
+<summary><b>Deploy đầy đủ lên AWS (PvP, đăng nhập, xếp hạng)</b></summary>
+<br/>
 
 **Yêu cầu:** Node.js 20+, AWS CLI và AWS SAM CLI đã cấu hình profile.
-
-### 1. Deploy backend
 
 ```bash
 cd BackEnd
@@ -277,16 +219,7 @@ sam build
 sam deploy --guided
 ```
 
-Sau khi deploy, lấy `HttpApiUrl` và `WebSocketUrl` ở phần **Outputs**.
-
-### 2. Chạy frontend
-
-```bash
-cd FrontEnd
-npm install
-```
-
-Tạo file `FrontEnd/.env`:
+Lấy `HttpApiUrl` và `WebSocketUrl` ở phần **Outputs**, rồi tạo `FrontEnd/.env`:
 
 ```env
 VITE_API_BASE_URL=https://xxxx.execute-api.<region>.amazonaws.com
@@ -299,17 +232,17 @@ VITE_AWS_COGNITO_DOMAIN=your-domain.auth.<region>.amazoncognito.com
 VITE_FRONTEND_APP_URL=http://localhost:5173
 ```
 
-```bash
-npm run dev   # http://localhost:5173
-```
+Không commit file `.env`, access key hay token lên Git.
 
-> Chế độ **đấu Bot** chạy hoàn toàn ở client, nên có thể chơi thử ngay cả khi chưa deploy backend.
+</details>
 
-> ⚠️ Không commit file `.env`, access key hay token lên Git.
+## Đội ngũ
 
-## Thành viên
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/HaoAboutMe"><img src="https://github.com/HaoAboutMe.png" width="72" /><br/><b>Nguyễn Lê Hoàn Hảo</b></a></td>
+    <td align="center"><a href="https://github.com/hungson1002"><img src="https://github.com/hungson1002.png" width="72" /><br/><b>Nguyễn Hùng Sơn</b></a></td>
+  </tr>
+</table>
 
-- **Nguyễn Lê Hoàn Hảo** · [@HaoAboutMe](https://github.com/HaoAboutMe)
-- **Nguyễn Hùng Sơn** · [@hungson1002](https://github.com/hungson1002)
-
-Dự án nhóm thực hiện trong chương trình **AWS First Cloud Journey** (05/2026 – 07/2026).
+Dự án nhóm trong chương trình **AWS First Cloud Journey** (05/2026 – 07/2026).
